@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صلوات</title>
+<meta name="description" content="تذكير بالصلاة على النبي ﷺ — مواقيت الصلاة وتذكيرات تعمل بدون إنترنت">
+<meta name="theme-color" content="#0E5A46">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="صلوات">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="splash" id="splash">
+  <div class="splash-inner">
+    <img src="icon-192.png" alt="" width="96" height="96">
+    <h1>صلوات</h1>
+    <p>تذكير بالصلاة على النبي ﷺ</p>
+  </div>
+</div>
+
+<div class="app">
+  <header class="topbar">
+    <div>
+      <h1 class="brand">صلوات</h1>
+      <p class="today" id="todayLabel"></p>
+    </div>
+    <div class="pill" id="pillState">بدون إنترنت</div>
+  </header>
+
+  <main>
+    <section class="view" id="view-home">
+      <div class="hero">
+        <p class="hero-text">اللَّهُمَّ صَلِّ وَسَلِّمْ<br>عَلَى نَبِيِّنَا مُحَمَّد</p>
+        <button class="orb" id="countBtn" aria-label="اضغط للصلاة على النبي">
+          <span class="orb-num" id="orbNum">٠</span>
+        </button>
+        <p class="hero-hint">اضغط للصلاة على النبي</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span class="stat-num" id="statToday">٠</span><span class="stat-lbl">النهارده</span></div>
+        <div class="stat"><span class="stat-num" id="statTotal">٠</span><span class="stat-lbl">الإجمالي</span></div>
+      </div>
+
+      <div class="card next-card">
+        <div class="next-head">
+          <span class="next-lbl">التذكير الجاي</span>
+          <span class="next-when"><span id="nextName">—</span> · <span id="nextTime">—</span></span>
+        </div>
+        <div class="countdown" id="countdown">—</div>
+        <div class="bar"><i id="nextBar"></i></div>
+      </div>
+
+      <div class="card hadith">
+        <p class="hadith-text">«مَنْ صَلَّى عَلَيَّ صَلَاةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْرًا»</p>
+        <p class="hadith-src">رواه مسلم</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-reminders" hidden>
+      <div class="card">
+        <h2 class="card-title">تذكير الصلوات</h2>
+        <p class="card-sub">مواقيت الصلاة محسوبة لمدينتك، والتذكير بييجي بعد كل صلاة.</p>
+        <ul class="rows" id="prayerRows"></ul>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">تذكير متكرر</h2>
+        <p class="card-sub">تذكير إضافي بين الصلوات.</p>
+        <div class="segmented" id="intervalSeg">
+          <button data-min="0">إيقاف</button>
+          <button data-min="60">كل ساعة</button>
+          <button data-min="120">كل ساعتين</button>
+          <button data-min="180">كل ٣ ساعات</button>
+        </div>
+        <label class="switch-row" for="quietToggle">
+          <span>إيقاف التذكير المتكرر من ١٢ ص إلى ٥ ص</span>
+          <input type="checkbox" id="quietToggle">
+          <i class="switch"></i>
+        </label>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">المدينة</h2>
+        <p class="card-sub">المواقيت بتتحسب حسب موقع المدينة.</p>
+        <select class="select" id="citySelect"></select>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">الإشعارات</h2>
+        <p class="card-sub" id="notifyStatus"></p>
+        <button class="btn" id="testBtn">جرّب إشعار</button>
+      </div>
+
+      <div class="card note">
+        <p>التطبيق كله شغال من غير إنترنت، والمواقيت محسوبة على الجهاز نفسه.</p>
+        <p>لو الموبايل شاومي أو أوبو أو فيفو، شيل التطبيق من توفير الطاقة عشان الإشعارات توصل في وقتها.</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-adhkar" hidden>
+      <div class="card intro">
+        <h2 class="card-title">صيغ الصلاة على النبي ﷺ</h2>
+        <p class="card-sub">اضغط على أي صيغة تقرأها، وكل صيغة ليها عدّاد لوحدها.</p>
+      </div>
+      <div id="adhkarList"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab active" data-view="home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg>
+      <span>الرئيسية</span>
+    </button>
+    <button class="tab" data-view="reminders">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15.5V10a6 6 0 1 0-12 0v5.5L4.5 18h15z"/><path d="M10 21h4"/></svg>
+      <span>التذكيرات</span>
+    </button>
+    <button class="tab" data-view="adhkar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5"/></svg>
+      <span>الأذكار</span>
+    </button>
+  </nav>
+</div>
+
+<div class="banner" id="banner" hidden>
+  <div class="banner-text" id="bannerText"></div>
+  <div class="banner-actions">
+    <button class="btn small" id="bannerDone">صلّيت</button>
+    <button class="btn small ghost" id="bannerClose">بعدين</button>
+  </div>
+</div>
+
+<script src="prayer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

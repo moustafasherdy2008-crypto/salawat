@@ -37,3 +37,7 @@
 
 - من صفحة الإصدارات: https://github.com/moustafasherdy2008-crypto/salawat/releases
 - الملف: `salawat-1.0.apk`
+
+## ملاحظات الأطراف التالتة
+
+- مفيش مكتبات أو خطوط من مصدر خارجي في المشروع.
